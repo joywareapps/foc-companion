@@ -383,14 +383,15 @@ class DeviceProvider with ChangeNotifier, WidgetsBindingObserver {
       final file = io.File('${tempDir.path}/diagnostic_log.txt');
       await file.writeAsString(allText);
 
-      await Share.shareXFiles(
-        [XFile(file.path, mimeType: 'text/plain')],
+      await SharePlus.instance.share(ShareParams(
+        files: [XFile(file.path, mimeType: 'text/plain')],
         text: summary,
         subject: 'FOC Companion Diagnostic Log',
-      );
+      ));
     } catch (e) {
       _log.e("Error sharing logs", error: e);
-      await Share.share(allText, subject: 'FOC Companion Diagnostic Log');
+      await SharePlus.instance.share(
+          ShareParams(text: allText, subject: 'FOC Companion Diagnostic Log'));
     }
   }
 

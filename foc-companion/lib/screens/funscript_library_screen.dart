@@ -75,14 +75,14 @@ class _FunscriptLibraryScreenState extends State<FunscriptLibraryScreen> {
 
   Future<void> _importBundle() async {
     try {
-      final result = await FilePicker.pickFiles(
+      final files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['focb', 'zip'],
       );
 
-      if (result == null || result.files.isEmpty) return;
+      if (files.isEmpty) return;
 
-      final file = result.files.first;
+      final file = files.first;
       final path = file.path;
       if (path == null) {
         if (mounted) {

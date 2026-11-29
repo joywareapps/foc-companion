@@ -7,7 +7,8 @@ plugins {
 
 android {
     namespace = "com.joywareapps.foc_companion"
-    compileSdk = flutter.compileSdkVersion
+    // receive_sharing_intent 1.9+ requires compileSdk 37.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
